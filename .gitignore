@@ -1,1 +1,9 @@
- 
+.DS_Store
+py/.venv/
+py/.env
+py/output/
+py/__pycache__/
+py/*.xlsx
+py/*.xlsm
+**/__pycache__/
+*.pyc
