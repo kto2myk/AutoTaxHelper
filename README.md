@@ -1,7 +1,9 @@
 # AutoTaxHelper 🧾✨
 
-**AutoTaxHelper** is a simple yet powerful Excel VBA automation tool that streamlines the Japanese tax filing process for freelancers and small business owners.  
-It automatically scans receipts and invoices from designated folders, extracts key data from filenames, and populates structured expense and sales sheets in your Excel workbook.
+**AutoTaxHelper** is a simple yet powerful automation tool that streamlines the Japanese tax filing process for freelancers and small business owners.
+
+- VBA版: Excel上でマクロを実行して更新
+- Python版: Mac環境でも動かしやすいよう、PythonでExcelを更新（`py/`）
 
 ---
 
@@ -14,8 +16,11 @@ AutoTaxHelper/
 │   ├── SalesTable.bas             # 売上データ読み込みマクロ
 │   ├── ProfitStatement.bas        # 損益計算シート更新マクロ
 │   └── Main.bas                   # すべてを一括実行するマクロ
-├── example/
-│   └── AutoTaxHelper_Sample.xlsm # 使用例付きのExcelファイル
+├── py/
+│   ├── autotaxhelper.py           # Python版（Excel更新スクリプト）
+│   ├── requirements.txt           # Python依存（venvにインストール）
+│   ├── config.example.env         # 設定例（.envとしてコピー）
+│   └── README.md                  # Python版の使い方
 ├── README.md
 └── .gitignore
 ```
@@ -26,29 +31,35 @@ AutoTaxHelper/
 
 自動でデータを抽出するため、**PDFファイル名は以下の形式に従ってください：**
 
+### 経費
+
 ```
 [年]_[月]_[日]_[勘定科目]_[金額]_[備考]_[税率].pdf
 ```
 
-### ✅ 例：
+例：
 
 ```
 2025_02_06_雑費_1000_コピー機_10%.pdf
 ```
 
-| 項目       | 内容例       |
-|------------|--------------|
-| 年月日     | 2025_02_06   |
-| 勘定科目   | 雑費         |
-| 金額       | 1000         |
-| 備考       | コピー機     |
-| 税率       | 10%          |
+### 売上（請求書）
+
+```
+[年]_[月]_[日]_[金額]_[顧客名].pdf
+```
+
+例：
+
+```
+2025_02_06_110000_サンプル株式会社.pdf
+```
 
 ---
 
-## 🔧 使用手順
+## 🔧 使い方（VBA版）
 
-### ① 必須：Excelファイルに**以下の3つのシートを用意してください**
+### ① 必須：Excelファイルに以下の3つのシートを用意
 
 | シート名       | 目的                     |
 |----------------|--------------------------|
@@ -56,25 +67,11 @@ AutoTaxHelper/
 | 売上表         | 売上一覧とテーブル挿入先 |
 | 損益計算書     | 自動計算された損益表示用 |
 
-💡 **これらのシート名はVBAマクロ内で固定的に参照されます。名称を変更しないでください。**
-
----
+※ シート名はVBAマクロ内で固定的に参照されます。
 
 ### ② フォルダパスの指定
 
-各マクロ冒頭の以下のコードを**自分の環境に合わせて修正**してください：
-
-```vb
-folderPath = "G:\マイドライブ\領収書管理\2025年\経費\"
-```
-
-売上は：
-
-```vb
-folderPath = "G:\マイドライブ\領収書管理\2025年\請求書\"
-```
-
----
+各マクロ冒頭の `folderPath` を環境に合わせて修正してください。
 
 ### ③ Excel へのマクロインポート手順
 
@@ -84,16 +81,16 @@ folderPath = "G:\マイドライブ\領収書管理\2025年\請求書\"
 
 ---
 
-### ④ ボタンにマクロを割り当てる
+## 🐍 使い方（Python版 / Mac向け）
 
-1. Excelシートに「挿入 → フォームコントロール → ボタン」を追加
-2. ボタンを右クリック → 「マクロの登録」
-3. `UpdateAllTablesAndProfit` を選択
-4. ボタンに「すべて更新」などとラベルをつけて完成！
+`py/README.md` を参照してください。
+
+- 仮想環境（venv）にのみライブラリを入れます（ローカル環境を汚しません）
+- Google Drive/OneDrive等をローカル同期している場合、そのフォルダを `AUTOTAX_BASE_DIR` に指定すればOKです
 
 ---
 
-## 📌 利用可能なマクロ一覧
+## 📌 利用可能なマクロ一覧（VBA版）
 
 | マクロ名                     | 説明                         |
 |------------------------------|------------------------------|
@@ -107,12 +104,10 @@ folderPath = "G:\マイドライブ\領収書管理\2025年\請求書\"
 ## 📢 注意点
 
 - ファイル名が正しくないと自動読み込みできません
-- 同じファイル名のPDFは二重登録されないようになっています
-- 消費税額や税抜金額は自動計算されます
+- Python版は `--mode rebuild`（作り直し）と `--mode append`（追記）を選べます
 
 ---
 
 ## 👨‍💻 作者
 
-**K＆A Tech 神田智弥**  
-手動入力にかかる時間を最小限に、正確でストレスフリーな帳簿管理を支援します✨
+**K＆A Tech 神田智弥**
